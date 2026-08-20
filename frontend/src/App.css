@@ -1,0 +1,461 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- Topbar ---------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-bottom: 2px solid #4a6fa5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: none;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #4a6fa5;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.stack-pill {
+  font-size: 12px;
+  color: #666;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 10px;
+  background: #fafafa;
+}
+
+/* ---------------- Layout ---------------- */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+/* ---------------- Mode switch (tabs on the left) ---------------- */
+.mode-switch {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.mode-switch button {
+  flex: 1;
+  padding: 8px 6px;
+  background: #f0f0f0;
+  border: none;
+  border-right: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 13px;
+  color: #444;
+}
+
+.mode-switch button:last-child {
+  border-right: none;
+}
+
+.mode-switch button.active {
+  background: #4a6fa5;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* ---------------- Dropzone ---------------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed #aaa;
+  border-radius: 6px;
+  padding: 30px 12px;
+  text-align: center;
+  cursor: pointer;
+  background: #fafafa;
+  margin-bottom: 14px;
+}
+
+.dropzone.dragging {
+  border-color: #4a6fa5;
+  background: #eef3fa;
+}
+
+.dropzone.has-file {
+  border-style: solid;
+  border-color: #4a6fa5;
+}
+
+.dropzone strong {
+  font-size: 14px;
+  color: #333;
+}
+
+.hint {
+  font-size: 12px;
+  color: #888;
+}
+
+.hint.center {
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ---------------- Static bars (decorative icon) ---------------- */
+.static-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 34px;
+}
+
+.static-bars.tall {
+  height: 40px;
+}
+
+.static-bars.faint span {
+  background: #ccc;
+}
+
+.static-bars span {
+  width: 4px;
+  background: #4a6fa5;
+  border-radius: 2px;
+}
+
+/* ---------------- Record panel ---------------- */
+.record-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 10px;
+  margin-bottom: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.waveform {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 50px;
+}
+
+.waveform span {
+  width: 4px;
+  background: #4a6fa5;
+  border-radius: 2px;
+  transition: height 0.05s linear;
+}
+
+.record-readout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #999;
+}
+
+.rec-dot.live {
+  background: #d9534f;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.3; }
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: 1px solid #4a6fa5;
+  background: #4a6fa5;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #3d5c8a;
+}
+
+.btn:disabled {
+  background: #ccc;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.btn.danger {
+  background: #d9534f;
+  border-color: #d9534f;
+}
+
+.btn.danger:hover {
+  background: #c9302c;
+}
+
+.btn.ghost {
+  background: #fff;
+  color: #4a6fa5;
+}
+
+.btn.ghost:hover {
+  background: #eef3fa;
+}
+
+.copy-btn {
+  margin-bottom: 8px;
+}
+
+/* ---------------- Stage list (progress) ---------------- */
+.stage-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+.stage-list li {
+  padding: 6px 0;
+  color: #999;
+  border-bottom: 1px solid #eee;
+}
+
+.stage-list li.active {
+  color: #4a6fa5;
+  font-weight: bold;
+}
+
+.stage-list li.done {
+  color: #5a9a5a;
+}
+
+.stage-list li.done::before {
+  content: "✓ ";
+}
+
+.stage-list li.active::before {
+  content: "… ";
+}
+
+/* ---------------- Error banner ---------------- */
+.error-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #fdecea;
+  border: 1px solid #d9534f;
+  border-radius: 4px;
+  color: #a02622;
+  font-size: 13px;
+}
+
+/* ---------------- History panel ---------------- */
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-list li {
+  margin-bottom: 8px;
+}
+
+.history-list button {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fafafa;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.history-list button:hover {
+  background: #eef3fa;
+  border-color: #4a6fa5;
+}
+
+.history-summary {
+  font-size: 12px;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- Results panel ---------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 300px;
+  color: #999;
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #eee;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+}
+
+.tabs button.active {
+  color: #4a6fa5;
+  border-bottom-color: #4a6fa5;
+  font-weight: bold;
+}
+
+.tab-content {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.summary-text {
+  margin: 0;
+}
+
+.clean-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.clean-list li {
+  margin-bottom: 8px;
+}
+
+.action-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-row {
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 10px;
+  background: #fafafa;
+}
+
+.action-task {
+  margin-bottom: 6px;
+}
+
+.action-meta {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #eef3fa;
+  color: #4a6fa5;
+  border: 1px solid #cdd9ea;
+}
+
+.chip.due {
+  background: #fef6e6;
+  color: #a9793a;
+  border-color: #f0dfb8;
+}
+
+.email-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.email-text,
+.transcript-text {
+  white-space: pre-wrap;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
