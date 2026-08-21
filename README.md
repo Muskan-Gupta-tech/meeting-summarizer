@@ -7,10 +7,6 @@ An AI-powered meeting summarization application that converts meeting audio into
   
 https://meeting-summarizer-kohl.vercel.app
 
-**Backend API:**  
-https://meeting-summarizer-8myp.onrender.com
-
-> The backend is hosted on the Render Free tier and may take some time to wake after a period of inactivity.
 
 ## 🎥 Demo Video
 
