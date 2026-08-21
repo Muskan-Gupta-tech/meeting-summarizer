@@ -2,7 +2,6 @@ flask==3.0.3
 flask-cors==4.0.1
 flask-limiter==3.8.0
 python-dotenv==1.0.1
-openai-whisper==20231117
 groq==0.11.0
 httpx==0.27.2
 gunicorn==22.0.0

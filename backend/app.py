@@ -11,7 +11,7 @@ from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
-import whisper
+#import whisper
 from groq import Groq
 
 load_dotenv()
@@ -28,7 +28,7 @@ limiter = Limiter(
     default_limits=[],  
     storage_uri="memory://",  
 )
-WHISPER_MODEL_SIZE = os.environ.get("WHISPER_MODEL_SIZE", "base")
+#WHISPER_MODEL_SIZE = os.environ.get("WHISPER_MODEL_SIZE", "base")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
@@ -36,9 +36,9 @@ groq_client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 # Loaded once at startup (not per-request) — loading the model is the slow
 # part, so we pay that cost a single time and reuse it for every meeting.
-print(f"Loading Whisper model '{WHISPER_MODEL_SIZE}' (first run downloads it, ~1-2 min)...")
-whisper_model = whisper.load_model(WHISPER_MODEL_SIZE)
-print("Whisper model loaded.")
+#print(f"Loading Whisper model '{WHISPER_MODEL_SIZE}' (first run downloads it, ~1-2 min)...")
+#whisper_model = whisper.load_model(WHISPER_MODEL_SIZE)
+#print("Whisper model loaded.")
 
 UPLOAD_DIR = os.path.join(tempfile.gettempdir(), "meeting_summarizer_uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -150,13 +150,19 @@ def convert_to_wav(input_path: str, output_path: str) -> None:
 # Transcription: local OpenAI Whisper (no account, no key, no usage cap)
 # ---------------------------------------------------------------------------
 def transcribe_audio(wav_path: str) -> str:
-    """
-    Transcribes a WAV file using a local Whisper model (loaded once at
-    startup). Runs entirely on this machine's CPU/GPU — nothing is sent
-    to any external transcription service.
-    """
-    result = whisper_model.transcribe(wav_path)
-    return result.get("text", "").strip()
+    """Transcribe audio using Groq's hosted Whisper ASR API."""
+    if not groq_client:
+        raise RuntimeError("Missing GROQ_API_KEY in backend/.env")
+
+    with open(wav_path, "rb") as audio_file:
+        transcription = groq_client.audio.transcriptions.create(
+            file=(os.path.basename(wav_path), audio_file.read()),
+            model="whisper-large-v3-turbo",
+            response_format="json",
+            temperature=0.0,
+        )
+
+    return transcription.text.strip()
 
 
 # ---------------------------------------------------------------------------
@@ -216,7 +222,7 @@ def rate_limit_handler(_e):
 def health():
     return jsonify({
         "status": "ok",
-        "whisper_model": WHISPER_MODEL_SIZE,
+        "asr_model": "whisper-large-v3-turbo",
         "groq_configured": bool(GROQ_API_KEY),
     })
 
